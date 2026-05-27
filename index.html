@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksploro Shqipërinë 🇦🇱</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --e: #c8102e;
+      --black: #1a1a2e;
+      --gold: #f0a500;
+      --cream: #fdf6ec;
+      --teal: #0d6e6e;
+      --sky: #87ceeb;
+      --sand: #e8d5b7;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(26,26,46,0.95);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 40px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--e); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: #ddd; text-decoration: none; font-size: 0.95rem; font-weight: 600;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+/* ===== HERO COMPLETE ===== */
+.hero {
+  min-height: 100vh;
+  /* Këtu përdoret fotoja jote e re si sfond */
+  background: linear-gradient(rgba(26, 26, 46, 0.4), rgba(26, 26, 46, 0.5)), 
+              url('foto/banner.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 100px 20px 60px;
+  position: relative; overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-badge {
+  background: var(--gold); color: var(--black);
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  padding: 6px 20px; border-radius: 50px; margin-bottom: 24px;
+  animation: fadeDown 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 900; color: var(--white);
+  line-height: 1.1; margin-bottom: 20px;
+  animation: fadeDown 0.8s 0.2s ease both;
+}
+
+.hero h1 em { color: var(--gold); font-style: italic; }
+
+.hero p {
+  font-size: 1.15rem; color: rgba(255,255,255,0.9);
+  max-width: 580px; line-height: 1.7; margin-bottom: 36px;
+  animation: fadeDown 0.8s 0.4s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  animation: fadeDown 0.8s 0.6s ease both;
+}
+
+.btn {
+  padding: 14px 32px; border-radius: 50px; font-size: 1rem; font-weight: 700;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.btn-primary { background: var(--gold); color: var(--black); }
+.btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
+
+.hero-scroll {
+  position: absolute; bottom: 30px;
+  animation: bounce 2s infinite;
+  font-size: 1.8rem; color: rgba(255,255,255,0.6);
+}
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; background: var(--e); color: #fff;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      padding: 5px 16px; border-radius: 50px; margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900; line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: #555; max-width: 560px; line-height: 1.7; margin-bottom: 48px;
+    }
+
+    /* ===== ABOUT ===== */
+    #rreth { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .about-img {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      position: relative;
+    }
+    .about-img img {
+      width: 100%; height: 380px; object-fit: cover; display: block;
+    }
+    .flag-strip {
+      height: 8px;
+      background: linear-gradient(to right, var(--e) 50%, var(--black) 50%);
+      border-radius: 0 0 20px 20px;
+    }
+    .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .fact-card {
+      background: var(--cream); border-radius: 14px; padding: 18px;
+      border-left: 4px solid var(--gold);
+    }
+    .fact-card .num { font-size: 1.8rem; font-weight: 900; color: var(--e); line-height: 1; }
+    .fact-card .lbl { font-size: 0.85rem; color: #666; margin-top: 4px; }
+
+    /* ===== DESTINATIONS ===== */
+    #destinacione { background: var(--cream); }
+    .dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .dest-card {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      background: var(--white);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .dest-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.18); }
+    .dest-card .img-wrap { position: relative; overflow: hidden; height: 200px; }
+    .dest-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .dest-card:hover .img-wrap img { transform: scale(1.08); }
+    .dest-card .badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--gold); color: var(--black);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 50px;
+    }
+    .dest-card .card-body { padding: 22px; }
+    .dest-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; margin-bottom: 8px;
+    }
+    .dest-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #eee;
+    }
+    .rating { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+    .card-link {
+      color: var(--e); font-weight: 700; font-size: 0.85rem; text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* ===== LISTA ===== */
+    #lista { background: var(--black); color: var(--white); }
+    #lista .section-title { color: var(--white); }
+    #lista .section-sub { color: rgba(255,255,255,0.65); }
+    .lists-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .list-box {
+      background: rgba(255,255,255,0.06); border-radius: 16px; padding: 30px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .list-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--gold); margin-bottom: 18px;
+    }
+    .list-ordered {
+      list-style: none; counter-reset: my-counter; padding: 0;
+    }
+    .list-ordered li {
+      counter-increment: my-counter; padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 14px; font-size: 0.95rem;
+    }
+    .list-ordered li::before {
+      content: counter(my-counter);
+      background: var(--e); color: #fff;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+    }
+    .list-unordered { list-style: none; padding: 0; }
+    .list-unordered li {
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 14px; font-size: 0.95rem;
+    }
+    .list-unordered li::before {
+      content: '✦'; color: var(--gold); font-size: 1rem; flex-shrink: 0;
+    }
+
+    /* ===== TABELE ===== */
+    #tabela { background: var(--white); }
+    .table-wrap { overflow-x: auto; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: var(--black); color: var(--white); }
+    thead th {
+      padding: 16px 20px; text-align: left; font-size: 0.88rem;
+      font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    }
+    tbody tr:nth-child(even) { background: var(--cream); }
+    tbody tr { transition: background .2s; }
+    tbody tr:hover { background: #fde8d0; }
+    td { padding: 14px 20px; font-size: 0.95rem; border-bottom: 1px solid #e9e9e9; }
+    td:first-child { font-weight: 700; color: var(--e); }
+    .tag-pill {
+      display: inline-block; padding: 3px 12px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .tag-det { background: #d4edda; color: #155724; }
+    .tag-nat { background: #cce5ff; color: #004085; }
+    .tag-kul { background: #fff3cd; color: #856404; }
+    .tag-his { background: #f8d7da; color: #721c24; }
+
+    /* ===== GALERI ===== */
+    #galeri { background: var(--cream); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .gal-item {
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      cursor: pointer; position: relative;
+    }
+    .gal-item.big { grid-column: span 2; }
+    .gal-item img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform .4s; }
+    .gal-item.big img { height: 260px; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,26,46,0.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end; padding: 18px;
+      color: #fff; font-weight: 700; font-size: 0.95rem;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+
+    /* ===== LINKS ===== */
+    #lidhje { background: var(--black); color: #fff; text-align: center; }
+    #lidhje .section-title { color: #fff; }
+    #lidhje .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 40px; }
+    .links-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .link-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px; padding: 12px 24px;
+      color: #fff; text-decoration: none; font-weight: 600;
+      transition: background .3s, border-color .3s;
+    }
+    .link-pill:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+    .link-pill span { font-size: 1.2rem; }
+
+    /* ===== FORMULAR ===== */
+    #formular { background: var(--cream); }
+    .form-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .form-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; margin-bottom: 14px; color: var(--black);
+    }
+    .form-info p { color: #666; line-height: 1.7; margin-bottom: 24px; }
+    .contact-item { display: flex; gap: 12px; margin-bottom: 14px; align-items: center; }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--e); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-item span { font-size: 0.9rem; color: #555; }
+    .contact-item strong { display: block; font-size: 0.95rem; }
+
+    .form-card {
+      background: var(--white); border-radius: 20px; padding: 36px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 16px; border-radius: 10px;
+      border: 2px solid #e2e2e2; font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem; outline: none; background: var(--cream);
+      transition: border-color .3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--e); background: #fff; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      width: 100%; padding: 15px; border: none; border-radius: 50px;
+      background: var(--e); color: #fff; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background .3s, transform .2s;
+      font-family: 'Nunito', sans-serif;
+    }
+    .btn-submit:hover { background: #a00d24; transform: translateY(-2px); }
+    #form-success {
+      display: none; margin-top: 16px; padding: 14px; border-radius: 10px;
+      background: #d4edda; color: #155724; font-weight: 700; text-align: center;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0a0a18; color: rgba(255,255,255,0.5);
+      text-align: center; padding: 36px 20px;
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--gold); }
+    footer .hearts { color: var(--e); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .about-grid, .lists-grid, .form-wrapper { grid-template-columns: 1fr; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gal-item.big { grid-column: span 2; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo">🦅 Eksploro<span>AL</span></div>
+  <ul class="nav-links">
+    <li><a href="#rreth">Rreth Shqipërisë</a></li>
+    <li><a href="#destinacione">Destinacionet</a></li>
+    <li><a href="#lista">Aktivitetet</a></li>
+    <li><a href="#tabela">Info</a></li>
+    <li><a href="#galeri">Galeria</a></li>
+    <li><a href="#formular">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-badge">🇦🇱 Republika e Shqipërisë</div>
+  <h1>Eksploro <em>Shqipërinë</em><br>E Bukur</h1>
+  <p>Zbulo thesaret e fshehura të një vendi magjik — nga detet e kaltëra të Rivierës deri te malet mbresëlënëse të Alpeve Shqiptare.</p>
+  <div class="hero-btns">
+    <a href="#destinacione" class="btn btn-primary">Shiko Destinacionet</a>
+    <a href="#formular" class="btn btn-outline">Planifiko Udhëtimin</a>
+  </div>
+  <div class="hero-scroll">↓</div>
+</header>
+
+<!-- ===== RRETH ===== -->
+<section id="rreth">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="foto/1751512135371_189.jpg" alt="Berati – Qyteti i Njëmijë Dritareve" />
+        <div class="flag-strip"></div>
+      </div>
+      <div>
+        <span class="section-tag">Kush jemi</span>
+        <h2 class="section-title">Vendi i Shqiponjave</h2>
+        <p style="color:#555;line-height:1.8;margin-bottom:20px;">
+          Shqipëria është një vend i vogël por i jashtëzakonshëm, i vendosur në Ballkanin Perëndimor. Me një histori shumë mijëvjeçare, kulturë të pasur dhe natyra mahnitëse, Shqipëria është një nga destinacionet më të frekuentuara të Europës në vitet e fundit.
+        </p>
+        <p style="color:#555;line-height:1.8;margin-bottom:28px;">
+          Kryeqyteti i saj, <strong>Tirana</strong>, është zemra e gjallë kulturore dhe ekonomike e vendit. Por bukuria e vërtetë e Shqipërisë fshihet në fshatrat magjike, plazhet e virgjëra dhe kalatë antike.
+        </p>
+        <div class="about-facts">
+          <div class="fact-card"><div class="num">2.8M</div><div class="lbl">Banorë</div></div>
+          <div class="fact-card"><div class="num">28,748</div><div class="lbl">km² sipërfaqe</div></div>
+          <div class="fact-card"><div class="num">450+</div><div class="lbl">km vijë bregdetare</div></div>
+          <div class="fact-card"><div class="num">3000+</div><div class="lbl">vjet histori</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESTINACIONE ===== -->
+<section id="destinacione">
+  <div class="container">
+    <span class="section-tag">Destinacionet</span>
+    <h2 class="section-title">Vendët Që Duhet Të Vizitosh</h2>
+    <p class="section-sub">Nga veri në jug, çdo qoshe e Shqipërisë ka diçka të veçantë për të ofruar.</p>
+
+    <div class="dest-grid">
+
+      <div class="dest-card">
+        <div class="img-wrap">
+          <img src="foto/tirana.jpg
+          " alt="Tirana" />
+          <span class="badge">Kryeqyteti</span>
+        </div>
+        <div class="card-body">
+          <h3>Tirana</h3>
+          <p>Kryeqyteti i gjallë me bulevardet ngjyrosura, pazaret historike dhe restorantet e shijshme. Vizito Sheshin Skënderbej dhe Bunker-in Art.</p>
+          <div class="card-footer">
+            <span class="rating">⭐ 4.8 / 5</span>
+            <a href="https://sq.wikipedia.org/wiki/Tirana" target="_blank" class="card-link">Mëso më shumë →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="img-wrap">
+          <img src="foto/gjirokastra.jpg" alt="Gjirokastra" />
+          <span class="badge">UNESCO</span>
+        </div>
+        <div class="card-body">
+          <h3>Gjirokastra</h3>
+          <p>Qyteti i gurtë me kalaja të lashta dhe shtëpi otomane. Vendlindja e Ismail Kadaresë dhe e diktatorit Enver Hoxhës. Trashëgimi Botërore UNESCO.</p>
+          <div class="card-footer">
+            <span class="rating">⭐ 4.9 / 5</span>
+            <a href="https://sq.wikipedia.org/wiki/Gjirokastra" target="_blank" class="card-link">Mëso më shumë →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="img-wrap">
+          <img src="foto/riviera.jpg" alt="Riviera Shqiptare" />
+          <span class="badge">Plazhet</span>
+        </div>
+        <div class="card-body">
+          <h3>Riviera Shqiptare</h3>
+          <p>Plazhet kristalore të Sarandës, Himares dhe Dhermiut janë ndër më të bukurat e Mesdheut. Deti i kaltër të lë pa fjalë.</p>
+          <div class="card-footer">
+            <span class="rating">⭐ 5.0 / 5</span>
+            <a href="https://sq.wikipedia.org/wiki/Riviera_Shqiptare" target="_blank" class="card-link">Mëso më shumë →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="img-wrap">
+          <img src="foto/Lugina-e-Valbones.jpg" alt="Lugina e Valbonës" />
+          <span class="badge">Natyrë</span>
+        </div>
+        <div class="card-body">
+          <h3>Lugina e Valbonës</h3>
+          <p>Alpet Shqiptare ofrojnë peizazhe të pabesueshme. Alpinizëm, hiking dhe qetësi absolute mes maleve madhështore.</p>
+          <div class="card-footer">
+            <span class="rating">⭐ 4.9 / 5</span>
+            <a href="https://sq.wikipedia.org/wiki/Lugina_e_Valbon%C3%ABs" target="_blank" class="card-link">Mëso më shumë →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="img-wrap">
+          <img src="foto/berati.jpg" alt="Berati" />
+          <span class="badge">UNESCO</span>
+        </div>
+        <div class="card-body">
+          <h3>Berati</h3>
+          <p>"Qyteti i Njëmijë Dritareve" është simbol i arkitekturës osmane. Kalaja e Beratit dominon qiellin dhe ofron pamje magjike.</p>
+          <div class="card-footer">
+            <span class="rating">⭐ 4.8 / 5</span>
+            <a href="https://sq.wikipedia.org/wiki/Berati" target="_blank" class="card-link">Mëso më shumë →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="img-wrap">
+          <img src="foto/butrinti.jpg" alt="Butrinti" />
+          <span class="badge">Arkeologji</span>
+        </div>
+        <div class="card-body">
+          <h3>Butrinti</h3>
+          <p>Qyteti antik i Butrintit, themeluar nga Trojani Heleni, është park kombëtar dhe vendë i Trashëgimisë Botërore UNESCO.</p>
+          <div class="card-footer">
+            <span class="rating">⭐ 4.7 / 5</span>
+            <a href="https://sq.wikipedia.org/wiki/Butrinti" target="_blank" class="card-link">Mëso më shumë →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== LISTA ===== -->
+<section id="lista">
+  <div class="container">
+    <span class="section-tag" style="background:var(--gold);color:var(--black);">Aktivitetet</span>
+    <h2 class="section-title">Çfarë Mund të Bësh?</h2>
+    <p class="section-sub">Shqipëria ka diçka për çdo lloj udhëtari – nga aventurierët deri te dashamirët e historisë.</p>
+
+    <div class="lists-grid">
+      <div class="list-box">
+        <h3>🏅 Top 8 Aktivitetet</h3>
+        <ol class="list-ordered">
+          <li>Hiking në Alpet Shqiptare (Valbona–Theth)</li>
+          <li>Plazh në Rivierën Shqiptare</li>
+          <li>Vizita historike në Gjirokastrë</li>
+          <li>Degustim gastronomie shqiptare</li>
+          <li>Vizita në Parkun Kombëtar të Butrintit</li>
+          <li>Raftim në lumin Osumi</li>
+          <li>Vizita në qytetet UNESCO (Berat & Gjirokastra)</li>
+          <li>Nata shqiptare me muzikë iso-polifone</li>
+        </ol>
+      </div>
+
+      <div class="list-box">
+        <h3>✦ Këshilla për Udhëtarë</h3>
+        <ul class="list-unordered">
+          <li>Mëso disa fjalë shqip — "Faleminderit" dhe "Tungjatjeta"!</li>
+          <li>Provo byrekun, tavën kosi dhe fërgesën</li>
+          <li>Shqipëria është shumë e sigurt dhe miqësore</li>
+          <li>Sezona e verës (Qershor–Shtator) është ideale</li>
+          <li>Valutor: Leku Shqiptar (ALL), por Euro pranohet gjerësisht</li>
+          <li>Transporti publik është i lirë dhe funksional</li>
+          <li>Mos harro kamerat për peizazhet mahnitëse</li>
+          <li>Vizita e fshatrave ruralë jep eksperiencën autentike</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TABELA ===== -->
+<section id="tabela">
+  <div class="container">
+    <span class="section-tag">Informacione</span>
+    <h2 class="section-title">Destinacionet Kryesore — Tabelë Krahasuese</h2>
+    <p class="section-sub">Krahasim i vendeve turistike sipas tipit, vështirësisë dhe sezonit ideal të vizitës.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Destinacioni</th>
+            <th>Rajoni</th>
+            <th>Tipi</th>
+            <th>Sezoni Ideal</th>
+            <th>Vlerësimi</th>
+            <th>Çmimi Mesatar/ditë</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tirana</td>
+            <td>Qendra</td>
+            <td><span class="tag-pill tag-kul">Kulturor</span></td>
+            <td>Gjatë gjithë vitit</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>30 – 80 €</td>
+          </tr>
+          <tr>
+            <td>Gjirokastra</td>
+            <td>Jugu</td>
+            <td><span class="tag-pill tag-his">Historik</span></td>
+            <td>Prill – Tetor</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>25 – 60 €</td>
+          </tr>
+          <tr>
+            <td>Riviera Shqiptare</td>
+            <td>Jugu</td>
+            <td><span class="tag-pill tag-det">Bregdetar</span></td>
+            <td>Qershor – Shtator</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>40 – 120 €</td>
+          </tr>
+          <tr>
+            <td>Valbona</td>
+            <td>Veriu</td>
+            <td><span class="tag-pill tag-nat">Natyrë</span></td>
+            <td>Maj – Tetor</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>20 – 50 €</td>
+          </tr>
+          <tr>
+            <td>Berati</td>
+            <td>Qendra</td>
+            <td><span class="tag-pill tag-his">Historik</span></td>
+            <td>Mars – Nëntor</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>25 – 55 €</td>
+          </tr>
+          <tr>
+            <td>Butrinti</td>
+            <td>Jugu</td>
+            <td><span class="tag-pill tag-his">Arkeologjik</span></td>
+            <td>Prill – Tetor</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>15 – 35 €</td>
+          </tr>
+          <tr>
+            <td>Shkodra</td>
+            <td>Veriu</td>
+            <td><span class="tag-pill tag-kul">Kulturor</span></td>
+            <td>Prill – Tetor</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>25 – 60 €</td>
+          </tr>
+          <tr>
+            <td>Liqeni i Ohrit</td>
+            <td>Lindja</td>
+            <td><span class="tag-pill tag-nat">Natyrë</span></td>
+            <td>Maj – Shtator</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>30 – 65 €</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERI ===== -->
+<section id="galeri">
+  <div class="container">
+    <span class="section-tag">Galeria</span>
+    <h2 class="section-title">Foto nga Shqipëria</h2>
+    <p class="section-sub">Pamje të mrekullueshme nga e gjithë Shqipëria — sepse një foto vlen sa njëmijë fjalë.</p>
+
+    <div class="gallery-grid">
+      <div class="gal-item big">
+        <img src="foto/gjirokastra.jpg" alt="Gjirokastra" />
+        <div class="gal-overlay">Gjirokastra — Qyteti i Gurtë</div>
+      </div>
+      <div class="gal-item">
+        <img src="foto/Lugina-e-Valbones.jpg" alt="Valbona" />
+        <div class="gal-overlay">Lugina e Valbonës</div>
+      </div>
+      <div class="gal-item">
+        <img src="foto/butrinti.jpg" alt="Butrinti" />
+        <div class="gal-overlay">Butrinti Antik</div>
+      </div>
+      <div class="gal-item">
+        <img src="foto/tirana.jpg" alt="Tirana" />
+        <div class="gal-overlay">Pazari i Ri — Tirana</div>
+      </div>
+      <div class="gal-item big">
+        <img src="foto/berati.jpg" alt="Berati" />
+        <div class="gal-overlay">Berati — Qyteti i Njëmijë Dritareve</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIDHJET ===== -->
+<section id="lidhje">
+  <div class="container" style="text-align:center;">
+    <span class="section-tag" style="background:var(--gold);color:var(--black);">Burime Informacioni</span>
+    <h2 class="section-title">Lidhje të Dobishme</h2>
+    <p class="section-sub">Burime zyrtare dhe informacione të besueshme për planifikimin e udhëtimit tuaj.</p>
+
+    <div class="links-grid">
+      <a href="https://www.albania.al" target="_blank" class="link-pill"><span>🇦🇱</span> Albania.al — Portali Zyrtar</a>
+      <a href="https://sq.wikipedia.org/wiki/Shqip%C3%ABria" target="_blank" class="link-pill"><span>📚</span> Wikipedia Shqip</a>
+      <a href="https://visitalbania.al" target="_blank" class="link-pill"><span>✈️</span> Visit Albania</a>
+      <a href="https://www.instat.gov.al" target="_blank" class="link-pill"><span>📊</span> INSTAT — Statistikat</a>
+      <a href="https://whc.unesco.org/en/statesparties/al" target="_blank" class="link-pill"><span>🏛️</span> UNESCO Albania</a>
+      <a href="https://www.facebook.com/AlbanianTourism" target="_blank" class="link-pill"><span>📱</span> Turizmi Shqiptar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORMULAR ===== -->
+<section id="formular">
+  <div class="container">
+    <span class="section-tag">Na Kontakto</span>
+    <h2 class="section-title">Planifiko Udhëtimin Tënd</h2>
+    <p class="section-sub">Dërgona mesazhin tënd dhe ne do të të ndihmojmë të zbulosh Shqipërinë e mrekullueshme!</p>
+
+    <div class="form-wrapper">
+      <div class="form-info">
+        <h3>Çfarë Ofrojmë?</h3>
+        <p>Ekipi ynë i guidave turistike është gati të të ndihmojë me planifikimin e itinerarit, rezervimet dhe të gjitha pyetjet rreth udhëtimit tuaj në Shqipëri.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Adresa</strong>
+            <span>Bulevardi Dëshmorët e Kombit, Tiranë, Shqipëri</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Telefon</strong>
+            <span>+355 4 223 0000</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>info@eksploroal.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Oraret</strong>
+            <span>E Hënë – E Premte: 09:00 – 18:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:24px;">Dërgo Mesazh ✉️</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emri">Emri *</label>
+            <input type="text" id="emri" placeholder="Emri juaj" required />
+          </div>
+          <div class="form-group">
+            <label for="mbiemri">Mbiemri *</label>
+            <input type="text" id="mbiemri" placeholder="Mbiemri juaj" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Adresa E-mail *</label>
+          <input type="email" id="email" placeholder="emri@shembull.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="destinacioni">Destinacioni i Preferuar</label>
+          <select id="destinacioni">
+            <option value="">— Zgjidh destinacionin —</option>
+            <option>Tirana</option>
+            <option>Gjirokastra</option>
+            <option>Riviera Shqiptare</option>
+            <option>Valbona / Alpet</option>
+            <option>Berati</option>
+            <option>Butrinti</option>
+            <option>Shkodra</option>
+            <option>Të gjitha / Turne i plotë</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="data">Data e Udhëtimit</label>
+            <input type="date" id="data" />
+          </div>
+          <div class="form-group">
+            <label for="personat">Nr. i Personave</label>
+            <input type="number" id="personat" min="1" max="50" placeholder="p.sh. 2" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mesazhi">Mesazhi Juaj *</label>
+          <textarea id="mesazhi" placeholder="Tregoni çfarë ju intereson — historia, natyra, plazhet, gastronomia..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="dergoPyetjen()">🚀 Dërgo Pyetjen</button>
+        <div id="form-success">✅ Faleminderit! Mesazhi u dërgua me sukses. Do t'ju kontaktojmë së shpejti!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>🦅 <strong>Eksploro Shqipërinë</strong> — Udhëzues Turistik</p>
+  <p style="margin-top:8px;">Bërë me <span class="hearts">❤️</span> për Shqipërinë e bukur &nbsp;|&nbsp; © 2025 EksploroAL</p>
+  <p style="margin-top:6px;font-size:0.82rem;">Materiali edukativ për nxënësit e vitit të parë të gjimnazit</p>
+</footer>
+
+<script>
+  // Form submission
+  function dergoPyetjen() {
+    const emri = document.getElementById('emri').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mesazhi = document.getElementById('mesazhi').value.trim();
+    if (!emri || !email || !mesazhi) {
+      alert('⚠️ Ju lutemi plotësoni fushat e detyrueshme (Emri, Email, Mesazhi).');
+      return;
+    }
+    document.getElementById('form-success').style.display = 'block';
+    ['emri','mbiemri','email','destinacioni','data','personat','mesazhi']
+      .forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'none';
+    }, 5000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.dest-card, .fact-card, .list-box, .gal-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Active nav link
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    links.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
